@@ -9,3 +9,14 @@ build:
     - mvn clean install -DskipTests
   tags:
     - gitlab-server
+
+deploy:
+  stage : deploy
+  script:
+    - java -jar target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar
+  tags:
+    - gitlab-server
+
+
+
+
