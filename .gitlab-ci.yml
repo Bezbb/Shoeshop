@@ -1,11 +1,11 @@
 stages:
-    - build
-    - deploy
-    - checklog
+  - build
+  - deploy
+  - checklog
 
 build:
-    stage: build
-    script:
-        - mvn install -DskipTests=true
-    tags:
-        - gitlab-server
+  stage: build
+  script:
+    - mvn clean install -DskipTests
+  tags:
+    - gitlab-server
