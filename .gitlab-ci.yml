@@ -18,8 +18,8 @@ deploy:
     GIT_STRATEGY: none
   script:
     - sudo cp target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar /datas/shoesshop
-    - sudo chown shoesshop. /datas/shoesshop
-    - sudo su shoeshop -c "cd /datas/shoesshop/;nohup java -jar target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar 2>&1 &"
+    - sudo chown shoeshop. /datas/shoesshop
+    - sudo su shoesshop -c "cd /datas/shoesshop/;nohup java -jar target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar 2>&1 &"
   tags:
     - gitlab-server
 
