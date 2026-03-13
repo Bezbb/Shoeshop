@@ -17,7 +17,9 @@ deploy:
   variables: 
     GIT_STRATEGY: none
   script:
-    - java -jar target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar --server.port=8081
+    - sudo cp target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar /datas/shoesshop
+    - sudo chown shoesshop. /datas/shoesshop
+    - sudo su shoesshop -c "cd /datas/shoesshop/;nohup java -jar target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar 2>&1 &"
   tags:
     - gitlab-server
 
