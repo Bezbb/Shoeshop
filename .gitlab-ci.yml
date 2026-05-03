@@ -1,28 +1,49 @@
-stages:
-  - build
-  - deploy
-  - checklog
+stages:  
+  - build  
+  - deploy  
+  - showlog
 
-build:
-  stage: build
-  variables: 
-    GIT_STRATEGY: clone
-  script:
-    - mvn clean install -DskipTests
-  tags:
-    - gitlab-server
+build:  
+  stage: build  
+  variables:  
+    GIT_STRATEGY: clone  
+  script:  
+    - mvn install -DskipTests=true  
+  tags:  
+    - lab-server  
+  only:  
+    - tags
 
 deploy:
-  stage : deploy
-  variables: 
+  stage: deploy
+  variables:
     GIT_STRATEGY: none
+  when: manual
   script:
-    - sudo cp target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar /datas/shoesshop
-    - sudo chown -R shoesshop. /datas/shoesshop
-    - sudo su shoesshop -c "cd /datas/shoesshop/;nohup java -jar target/shoe-ShoppingCart-0.0.1-SNAPSHOT.jar >nohup.out 2>&1 &"
+    - >
+      if [" $GITLAB_USER_LOGIN" == 'manhnv' ]; then
+        sudo cp target/$projectname-$version.jar $projectpath
+        sudo chown -R $projectuser. $projectpath
+        sudo kill -9 $(ps -ef | grep ${projectname}-${version}.jar | grep -v grep | awk '{print $2}')
+        sudo su $projectuser -c "cd $projectpath; nohup java -jar $projectname-$version.jar > nohup.out 2>&1 &"
+      else
+        echo "Permission denied"
+        exit 1
+      fi
   tags:
-    - gitlab-server
+    - lab-server
+  only:
+    - tags
 
-
-
-
+showlog:  
+  stage: showlog  
+  variables:  
+    GIT_STRATEGY: none  
+  when: manual  
+  script:  
+    - sleep 20  
+    - sudo su $projectuser -c "cd $projectpath; tail -n 10000 nohup.out"  
+  tags:  
+    - lab-server  
+  only:  
+    - tags  
